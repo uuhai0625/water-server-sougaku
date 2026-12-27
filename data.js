@@ -14,7 +14,7 @@
       premium: { name: 'プレミアムウォーター', url: 'https://premium-water.net/price/', ad: 'https://px.a8.net/svt/ejp?a8mat=4BJ0PM+3R5L9U+2NB4+6EER6', px: 'https://www12.a8.net/0.gif?a8mat=4BJ0PM+3R5L9U+2NB4+6EER6' },
       cosmo: { name: 'コスモウォーター', url: 'https://www.cosmowater.com/fee/price/' },
       crecla: { name: 'クリクラ', url: 'https://www.crecla.jp/price/' },
-      every: { name: 'エブリィフレシャス', url: 'https://every.frecious.jp/price/' },
+      every: { name: 'エブリィフレシャス', url: 'https://every.frecious.jp/price/', ad: 'https://px.a8.net/svt/ejp?a8mat=4BJ0PN+11II2A+2B8Y+15PEXE', px: 'https://www12.a8.net/0.gif?a8mat=4BJ0PN+11II2A+2B8Y+15PEXE' },
       stand: { name: 'ウォータースタンド', url: 'https://waterstand.jp/products/purelife-s.html' }
     },
     plans: [
