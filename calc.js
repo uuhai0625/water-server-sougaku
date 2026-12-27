@@ -49,11 +49,11 @@
     r.total = r.water + r.server + r.elec + r.init + r.pause + r.fee;
     return r;
   }
-  /* 解約金が0円になる最初の月。g=受け取り方(ボトルだけ)。更新のある契約は、m より後の次の満了の月 */
-  function freeMonth(p, L, g, m) {
+  /* 解約金が0円になる最初の月(図と同じ、一番低い受け取り方で)。更新のある契約は、m より後の次の満了の月 */
+  function freeMonth(p, L, m) {
     if (!p.fees.length) return 0;
     if (p.renew) return Math.max(1, Math.ceil((m || 1) / p.term)) * p.term;
-    for (var k = p.term; k <= 900; k++) if (!calc(p, L, k, g || (p.type === 'bottle' ? gaps(p, L)[0] : null)).fee) return k;
+    for (var k = p.term; k <= 900; k++) if (!plan(p, L, k).fee) return k;
     return null;
   }
 
