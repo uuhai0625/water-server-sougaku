@@ -165,5 +165,6 @@ footer{background:var(--ink);margin-top:80px;padding:24px 0 30px;color:#fff;font
 }
 .bar i,.gr i,.key i,.who label,.lad i,.tw thead th,.tw td.hot,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media(forced-colors:active){.who label:has(:checked){outline:4px solid Highlight;outline-offset:-4px}.bar i,.gr i,.key i,.lad i,.plot svg{forced-color-adjust:none}}
+.sh{list-style:none;padding:0;margin:16px 0;max-width:720px}.sh li{display:grid;grid-template-columns:1fr auto;gap:0 20px;border-top:1px solid var(--line);padding:14px 0;margin:0}.sh h3{margin:0;font-size:1.05rem}.sh h3 small{display:block;font-weight:400;font-size:.84rem;color:var(--sub)}.sh p{margin:0;max-width:none}.sh .yen{font-weight:700;font-size:1.15rem}.sh .why{grid-column:1/-1;font-size:.86rem;color:var(--sub)}.sh .off,.sh .ad{grid-column:1/-1;justify-self:start}.go{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:4px}.st .go .ad{font-size:1rem;margin:0;color:var(--ink)}.ad img{position:absolute}
 @media print{nav,.skip,.when button,.see{display:none}.plot{width:var(--w);max-width:none}}
 @media(max-width:350px){.cp th,.cp td{padding-left:3px;padding-right:3px}.cp td.n .v{font-size:.92rem}}

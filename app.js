@@ -150,6 +150,9 @@
       $('quitcap').textContent = '月' + L + 'Lの場合。' + M.term(m) + 'でやめる時に一番低いプランを、ほかの時期にやめた時の総額です。赤い所は解約金を含みます。';
       kind = (L < 18 ? 'under18L' : L <= 30 ? '18-30L' : 'over30L') + '_' + m + 'm';
     }
+    /* ほかのページから #l=12&m=24 で来た時は、その量と月で始める。戻った時は入力を残す */
+    var h = /^#l=(\d+)&m=(\d+)$/.exec(location.hash), nv = performance.getEntriesByType('navigation')[0];
+    if (h && h[1] >= 4 && h[1] <= 120 && h[2] >= 1 && h[2] <= END && !(nv && nv.type === 'back_forward')) { $('liter').value = h[1]; rg.value = h[2]; }
     var run = wire(f, IDS, check, draw, function () { once('calc_run', kind); }, say);
     function say() { return $('when').textContent + $('tot').textContent + '。' + $('split').textContent; }
     function go(m) { rg.value = m; run(true, 'btn'); }
