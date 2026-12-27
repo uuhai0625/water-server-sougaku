@@ -54,6 +54,7 @@
       if (r.fee) return 'この時点の解約金: ' + y(r.fee) + (r.shortSets ? '(' + M.term(p.term) + 'はたっていますが、水を買った回数が' + r.sets + '回で、条件の' + p.minSets + '回に足りないため。規約をこう読んだ計算で、会社には未確認)' : '') + (p.renew ? '。0円でやめられるのは、次の満了(' + M.term(free) + ')の前30日の間' : p.minSets ? '。この量だと0円になるのは' + M.term(free) + 'から' : '。' + M.term(free) + '使えば0円') + (p.minSets && !r.shortSets ? un : '');
       return 'この時点の解約金: 0円' + (p.renew ? '(満了日の前30日の間に申し出た時。過ぎると自動で更新)' : p.minSets ? un : '');
     }
+    var shown = {};
     function card(x, L, m, max) {
       var c = el('li', 'row'), d = el('details'), s = el('summary'), r = x.best || x.other, co = x.best && D.companies[x.co], p = x.best && r.p;
       var h = el('h3', '', co ? co.name : x.co === 'pet' ? 'ペットボトル' : '浄水ポット'); h.appendChild(el('small', '', p ? M.short(p) : '仮の値段')); s.appendChild(h); s.appendChild(el('span', 'yen', y(x.total)));
@@ -76,6 +77,10 @@
         if (x.others.length) { b.appendChild(el('p', '', 'ほかのプランなら')); var ul = el('ul', 'oth'); x.others.forEach(function (o) { ul.appendChild(el('li', '', o.p.name + ': ' + y(o.total) + (o.fee ? '(うち解約金 ' + y(o.fee) + ')' : ''))); }); b.appendChild(ul); }
         var g = el('button', 'see', 'やめる月の図に出す'); g.type = 'button'; g.addEventListener('click', function () { $('pick').value = p.id; chart(); $('fig').scrollIntoView(); $('pick').focus({ preventScroll: true }); }); b.appendChild(g);
         var a = el('a', 'off', co.name + 'の公式の料金ページ'); a.href = co.url; a.rel = 'noopener'; a.setAttribute('data-o', ''); b.appendChild(a);
+        if (co.ad) {                                                                    // 広告(A8)。並び順には使わない。表示の計測の画像は、行を開いた時に1回だけ読む
+          var q = el('p', 'ad'), l = el('a', '', co.name + 'の公式サイトへ'); q.appendChild(el('b', '', '【PR】')); l.href = co.ad; l.rel = 'nofollow sponsored'; l.setAttribute('data-ad', x.co); q.appendChild(l); q.appendChild(el('small', '', '広告のリンクです。先のページの額や割引は、ここの計算と違うことがあります。')); b.appendChild(q);
+          var see = function () { if (d.open && !shown[x.co]) { shown[x.co] = 1; var g1 = el('img'); g1.width = g1.height = 1; g1.alt = ''; g1.src = co.px; q.appendChild(g1); } }; d.addEventListener('toggle', see); see();
+        }
       }
       return c;
     }

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.a8.net https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>
 (function(){
   var GA_ID='G-JYG4WNHV10';
@@ -10,7 +10,7 @@
   try{if(/[?&]no_ga=0(&|$)/.test(location.search))localStorage.removeItem('no_ga');if(/[?&]no_ga=1(&|$)/.test(location.search))localStorage.setItem('no_ga','1');if(localStorage.getItem('no_ga')==='1')return;}catch(e){}
   var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',GA_ID);
-  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[data-o]');if(l)gtag('event','official_click',{type:l.hostname});});
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[data-o]');if(l)gtag('event','official_click',{type:l.hostname});l=e.target.closest&&e.target.closest('a[data-ad]');if(l)gtag('event','ad_click',{type:l.getAttribute('data-ad')});});
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,13 +26,14 @@
 <meta property="og:image" content="https://uuhai0625.github.io/water-server-sougaku/og.png">
 <meta property="og:image:alt" content="ウォーターサーバーの総額 解約金まで入れて計算">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../style.css?v=20261227b">
+<link rel="stylesheet" href="../style.css?v=20261227c">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"ペットボトルや浄水ポットと、いくら違うか","url":"https://uuhai0625.github.io/water-server-sougaku/pet/","description":"水代だけで比べると、ウォーターサーバーはペットボトルや浄水ポットより高いのか。飲む量ごとの3年の総額と、ペットボトル1箱がいくらなら同じ額になるかを計算しました。","image":"https://uuhai0625.github.io/water-server-sougaku/og.png","inLanguage":"ja","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ウォーターサーバーの総額","item":"https://uuhai0625.github.io/water-server-sougaku/"},{"@type":"ListItem","position":2,"name":"ペットボトルや浄水ポットと、いくら違うか","item":"https://uuhai0625.github.io/water-server-sougaku/pet/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <header><div class="in"><a class="brand" href="../">ウォーターサーバーの総額</a><nav aria-label="ページ一覧"><a href="../">総額の計算</a><a href="../kaiyaku/">解約</a><a href="../hitori/">一人暮らし</a><a href="../pet/" aria-current="page">ペットボトルと比べる</a></nav></div></header>
 <main id="main"><div class="in">
+<p class="pr">広告(PR)を含みます。並びは総額の低い順です。</p>
 <h1><span>ペットボトルや浄水ポットと、</span><span>いくら違うか</span></h1><p class="lead">月24L以上を3年なら、一番低いのは浄水ポットの51,000円(月12Lだとペットボトルのほうが低い)。サーバーとペットボトル(1箱1,000円)を比べると、月24Lの2人暮らしはペットボトルのほうが低く、月48Lの4人家族は水道水をろ過する定額のサーバーのほうが低くなります。</p>
 
 <div class="tool"><h2 style="margin:0 0 4px;font-size:1.2rem">3年なら、月40Lからペットボトルのほうが高い</h2><p class="hint">3年の総額。サーバーは、量で額が変わらないウォータースタンド。ペットボトルは1箱1,000円として</p>
@@ -59,7 +60,7 @@
 <details class="more"><summary>出典(2026年12月27日に見たページ)</summary><p><b>オーケンウォーター</b>: <a href="https://www.o-ken.com/plan/" rel="noopener" data-o>料金プラン</a>、<a href="https://www.o-ken.com/plus_premium/" rel="noopener" data-o>RO水の料金と配送間隔</a>、<a href="https://www.o-ken.com/agreement/" rel="noopener" data-o>規約(解約手数料、規定利用期間、休止)</a>、<a href="https://www.o-ken.com/server/" rel="noopener" data-o>サーバーの電気代</a>、<a href="https://www.o-ken.com/qa/" rel="noopener" data-o>よくある質問</a></p><p><b>プレミアムウォーター</b>: <a href="https://premium-water.net/price/motto/" rel="noopener" data-o>もっとPREMIUMプラン</a>、<a href="https://premium-water.net/price/pack3year/" rel="noopener" data-o>ずっとPREMIUMプラン</a>、<a href="https://faq.premium-water.net/answer/69017d07abb8e023c817622f/" rel="noopener" data-o>契約解除料(5年)</a>、<a href="https://faq.premium-water.net/answer/5f6c1b0cc7b7ca0011f90e20/" rel="noopener" data-o>契約解除料(3年)</a>、<a href="https://faq.premium-water.net/answer/5f644982c308ac00112a7589/" rel="noopener" data-o>休止の手数料</a></p><p><b>コスモウォーター</b>: <a href="https://www.cosmowater.com/fee/price/" rel="noopener" data-o>料金</a>、<a href="https://www.cosmowater.com/fee/cancellation/" rel="noopener" data-o>解約の費用</a>、<a href="https://www.cosmowater.com/kiyaku/" rel="noopener" data-o>規約</a>、<a href="https://www.cosmowater.com/waterserver/smartplus/" rel="noopener" data-o>smartプラス</a>、<a href="https://www.cosmowater.com/waterserver/smartplus_next/" rel="noopener" data-o>smartプラスNext</a></p><p><b>クリクラ</b>: <a href="https://www.crecla.jp/price/basic/" rel="noopener" data-o>ベーシックプラン</a>、<a href="https://www.crecla.jp/price/otokustart/" rel="noopener" data-o>お得スタートプラン</a>、<a href="https://www.crecla.jp/price/cho_otoku/" rel="noopener" data-o>超お得プラン</a>、<a href="https://www.crecla.jp/lineup/" rel="noopener" data-o>サーバーの消費電力量</a></p><p><b>エブリィフレシャス</b>: <a href="https://every.frecious.jp/price/" rel="noopener" data-o>料金と電気代</a>、<a href="https://every.frecious.jp/faq/price/c5.php" rel="noopener" data-o>解約の費用</a>、<a href="https://every.frecious.jp/kiyaku/" rel="noopener" data-o>規約</a></p><p><b>ウォータースタンド</b>: <a href="https://waterstand.jp/products/purelife-s.html" rel="noopener" data-o>ピュアライフSの料金と電気代</a>、<a href="https://waterstand.jp/support/terms.html" rel="noopener" data-o>規約(解約金)</a></p><p><b>そのほか</b>: <a href="https://www.eftc.or.jp/qa/" rel="noopener" data-o>電気代の目安単価(全国家庭電気製品公正取引協議会)</a>、<a href="https://www.waterworks.metro.tokyo.lg.jp/faq/qa-11" rel="noopener" data-o>水道水の値段の例(東京都水道局)</a>、<a href="https://www.brita.co.jp/" rel="noopener" data-o>浄水ポットのカートリッジ(BRITA)</a></p></details>
 <h2>ほかのページ</h2><ul class="links"><li><a href="../">人数と年数から総額を計算</a></li><li><a href="../kaiyaku/">解約金を払ってやめるか、待つか</a></li><li><a href="../hitori/">一人暮らしで月12Lなら</a></li></ul>
 </div></main>
-<footer><div class="in"><p>更新 <time datetime="2026-12-27">2026年12月27日</time>。料金と条件は2026年12月27日に各社の公式ページで確認。紹介料を受け取るリンクは、今はありません。</p><p>金額は、公開されている料金を当てはめた目安です。申し込みや解約の前に、契約書か会社の窓口で確かめてください。各社とは関係のない、個人のサイトです。</p><p>作成: uuhai0625(個人開発)。<a href="../about/">運営とデータの扱い</a>、まちがいの連絡は<a href="https://uuhai0625.github.io/contact.html">問い合わせページ</a>へ。<a href="https://uuhai0625.github.io/">ほかの無料ツール</a></p></div></footer>
+<footer><div class="in"><p>更新 <time datetime="2026-12-27">2026年12月27日</time>。料金と条件は2026年12月27日に各社の公式ページで確認。【PR】の付いたリンクは広告で、申し込みがあると運営者が紹介料を受け取ることがあります。</p><p>金額は、公開されている料金を当てはめた目安です。申し込みや解約の前に、契約書か会社の窓口で確かめてください。各社の公式サイトではなく、個人のサイトです。</p><p>作成: uuhai0625(個人開発)。<a href="../about/">運営とデータの扱い</a>、まちがいの連絡は<a href="https://uuhai0625.github.io/contact.html">問い合わせページ</a>へ。<a href="https://uuhai0625.github.io/">ほかの無料ツール</a></p></div></footer>
 
 </body>
 </html>

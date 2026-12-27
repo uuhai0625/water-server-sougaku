@@ -10,8 +10,8 @@
     checked: '2026-12-27',
     kWh: 31,
     companies: {
-      oken: { name: 'オーケンウォーター', url: 'https://www.o-ken.com/plan/' },
-      premium: { name: 'プレミアムウォーター', url: 'https://premium-water.net/price/' },
+      oken: { name: 'オーケンウォーター', url: 'https://www.o-ken.com/plan/', ad: 'https://px.a8.net/svt/ejp?a8mat=4BJ0PM+K8XIQ+1LOO+5Z6WY', px: 'https://www18.a8.net/0.gif?a8mat=4BJ0PM+K8XIQ+1LOO+5Z6WY' },
+      premium: { name: 'プレミアムウォーター', url: 'https://premium-water.net/price/', ad: 'https://px.a8.net/svt/ejp?a8mat=4BJ0PM+3R5L9U+2NB4+6EER6', px: 'https://www12.a8.net/0.gif?a8mat=4BJ0PM+3R5L9U+2NB4+6EER6' },
       cosmo: { name: 'コスモウォーター', url: 'https://www.cosmowater.com/fee/price/' },
       crecla: { name: 'クリクラ', url: 'https://www.crecla.jp/price/' },
       every: { name: 'エブリィフレシャス', url: 'https://every.frecious.jp/price/' },

@@ -96,6 +96,7 @@ ol.res{list-style:none;padding:0;margin:0;max-width:none}
 .why{grid-column:1/-1;font-size:.84rem;line-height:1.5;margin:4px 0 0;color:var(--sub)}.why b{color:#a81c12}.why strong{color:var(--ink)}
 .det{padding:2px 0 16px}.det p{font-size:.9rem;line-height:1.65;margin:0 0 6px;max-width:none}
 .det .see{border:2px solid var(--ink);background:#fff;font-weight:700;min-height:44px;padding:4px 14px;margin:4px 16px 4px 0;font-size:.92rem}
+.pr+h1{margin-top:4px}.pr{margin:10px 0 0;font-size:.8rem;color:var(--sub)}.ad{margin:2px 0 8px}.ad a{display:inline-block;padding:9px 0;font-weight:700}.ad small{display:block}
 .off{display:inline-block;font-size:.92rem;padding:9px 0}
 .oth{font-size:.88rem;margin:4px 0 8px}
 .bd{border-collapse:collapse;width:100%;font-size:.92rem;margin:0 0 8px}.bd th{font-weight:400;text-align:left}.bd th,.bd td{border-bottom:1px solid var(--line);padding:4px 0}.bd td{text-align:right;white-space:nowrap;font-family:var(--num);font-size:1.02rem}
