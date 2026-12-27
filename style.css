@@ -104,6 +104,12 @@ ol.res{list-style:none;padding:0;margin:0;max-width:none}
 summary{cursor:pointer;padding:12px 0;font-weight:700}
 .more{border-top:1px solid var(--line)}.more>:not(summary){margin-left:20px}.more[open]{padding-bottom:12px}
 
+/* 288通りの升目(いらない?のページ) */
+.gr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center}.gr b{font-size:.92rem;min-width:2em}
+.gr div{display:grid;grid-template-columns:repeat(72,minmax(0,1fr));gap:1px}.gr i{height:34px;background:var(--off)}.gr i.c0{background:var(--cold);box-shadow:0 -3px var(--cold),0 3px var(--cold)}.p0,.gr i.p0{background:var(--ink)}.kp{word-break:keep-all}
+.gr p{display:grid;grid-template-columns:repeat(6,1fr);margin:0;max-width:none;font-size:.84rem;text-align:right}
+.memo{display:block;width:100%;max-width:44em;border:2px solid var(--ink);border-radius:0;padding:12px 14px;font:inherit;line-height:1.7;color:inherit;background:#fff;resize:vertical;field-sizing:content}
+
 /* 表 */
 .tw{overflow-x:auto;margin:14px 0 16px;max-width:100%}
 .tw table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.5}
@@ -157,7 +163,7 @@ footer{background:var(--ink);margin-top:80px;padding:24px 0 30px;color:#fff;font
  .sk tr{border-top:1px solid var(--line);padding:10px 0}.sk th,.sk td{border:0;padding:2px 0}
  .sk td{display:flex;gap:12px}.sk td::before{content:attr(data-l);color:var(--sub);font-size:.84rem;flex:0 0 6em}
 }
-.bar i,.key i,.who label,.lad i,.tw thead th,.tw td.hot,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-@media(forced-colors:active){.who label:has(:checked){outline:4px solid Highlight;outline-offset:-4px}.bar i,.key i,.lad i,.plot svg{forced-color-adjust:none}}
+.bar i,.gr i,.key i,.who label,.lad i,.tw thead th,.tw td.hot,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media(forced-colors:active){.who label:has(:checked){outline:4px solid Highlight;outline-offset:-4px}.bar i,.gr i,.key i,.lad i,.plot svg{forced-color-adjust:none}}
 @media print{nav,.skip,.when button,.see{display:none}.plot{width:var(--w);max-width:none}}
 @media(max-width:350px){.cp th,.cp td{padding-left:3px;padding-right:3px}.cp td.n .v{font-size:.92rem}}
