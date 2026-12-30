@@ -11,6 +11,10 @@
   var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',GA_ID);
   document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[data-o]');if(l)gtag('event','official_click',{type:l.hostname});l=e.target.closest&&e.target.closest('[data-ad] a');if(l)gtag('event','ad_click',{type:l.closest('[data-ad]').getAttribute('data-ad')});});
+  /* 広告が半分以上、1秒続けて見えたら、1ページで会社ごとに1回だけ送る */
+  if(window.IntersectionObserver){var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){var q=x.target,k=q.getAttribute('data-ad');clearTimeout(q._t);if(x.isIntersecting&&!seen[k])q._t=setTimeout(function(){if(document.hidden||seen[k])return;seen[k]=1;io.unobserve(q);gtag('event','ad_view',{type:k});},1000);});},{threshold:.5});
+  window.adSeen=function(q){io.observe(q);};document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-ad]').forEach(window.adSeen);});
+  document.addEventListener('visibilitychange',function(){document.querySelectorAll('[data-ad]').forEach(function(q){clearTimeout(q._t);io.unobserve(q);if(!document.hidden)io.observe(q);});});}
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,8 +30,8 @@
 <meta property="og:image" content="https://uuhai0625.github.io/water-server-sougaku/og.png">
 <meta property="og:image:alt" content="ウォーターサーバーの総額 解約金まで入れて計算">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../style.css?v=20261227g">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","name":"運営とデータの扱い","url":"https://uuhai0625.github.io/water-server-sougaku/about/","description":"ウォーターサーバーの総額の運営者、料金の調べ方、並び順、広告の方針、アクセス解析で集める情報、まちがいの連絡先について。","image":"https://uuhai0625.github.io/water-server-sougaku/og.png","inLanguage":"ja","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ウォーターサーバーの総額","item":"https://uuhai0625.github.io/water-server-sougaku/"},{"@type":"ListItem","position":2,"name":"運営とデータの扱い","item":"https://uuhai0625.github.io/water-server-sougaku/about/"}]}]}</script>
+<link rel="stylesheet" href="../style.css?v=20261227h">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","name":"運営とデータの扱い","url":"https://uuhai0625.github.io/water-server-sougaku/about/","description":"ウォーターサーバーの総額の運営者、料金の調べ方、並び順、広告の方針、アクセス解析で集める情報、まちがいの連絡先について。","image":"https://uuhai0625.github.io/water-server-sougaku/og.png","inLanguage":"ja","datePublished":"2026-12-27","dateModified":"2026-12-31","author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ウォーターサーバーの総額","item":"https://uuhai0625.github.io/water-server-sougaku/"},{"@type":"ListItem","position":2,"name":"運営とデータの扱い","item":"https://uuhai0625.github.io/water-server-sougaku/about/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -40,11 +44,11 @@
 </div></section><section><h2>並び順</h2><div><p>この6社とペットボトル・浄水ポットを、入力した条件での総額が低い順に並べます。紹介料の有無や額では並べません。</p>
 </div></section><section><h2>広告</h2><div><p>A8.netを通じて、オーケンウォーター、プレミアムウォーター、エブリィフレシャスの広告(アフィリエイト)を載せています。【PR】の付いたリンクから申し込みがあると、運営者が紹介料を受け取ることがあります。広告があるかどうかで、計算と並び順は変えていません。</p>
 </div></section><section><h2>データの扱いについて</h2><div><p>計算は、お使いの端末の中だけで行います。金額と、入力した量そのものは送りません。飲む量は3段階の区分にして、使う期間と一緒に、下のアクセス解析で送ります。</p>
-<p>アクセス解析にGoogle Analytics(提供: Google LLC)を使います。Cookieを使い、見たページ、端末の種類、おおよその地域、計算した事(条件を変えた時も含む)と、その飲む量の区分(3段階)・使う期間・比べた結果の種類、公式ページへのリンクを押した事と相手のサイト名などが、Googleに送られます。名前やメールアドレス、入力した金額は集めません。Googleでの扱いは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Googleの説明</a>にあります。止めたい時は、ブラウザの設定でCookieを無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" rel="noopener">Googleのオプトアウト アドオン</a>を使ってください。</p>
-<p>トップでは広告のある会社の行を開いた時に、解約・一人暮らし・ペットボトルのページではページを開いた時に、A8.net(提供: 株式会社ファンコミュニケーションズ)の小さな画像を読み込みます。これで、広告が表示された事が伝わります。広告のリンクを押すと、申し込みを数えるためにCookieなどが使われます。どの会社の広告を押したかは、Google Analyticsにも送られます。</p>
+<p>アクセス解析にGoogle Analytics(提供: Google LLC)を使います。Cookieを使い、見たページ、端末の種類、おおよその地域、計算した事(条件を変えた時も含む)と、その飲む量の区分(3段階)・使う期間・比べた結果の種類、公式ページへのリンクを押した事と相手のサイト名、会社に聞く質問をコピーした事などが、Googleに送られます。名前やメールアドレス、入力した金額は集めません。Googleでの扱いは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Googleの説明</a>にあります。止めたい時は、ブラウザの設定でCookieを無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" rel="noopener">Googleのオプトアウト アドオン</a>を使ってください。</p>
+<p>トップでは広告のある会社の行を開いた時に、解約・一人暮らし・ペットボトルのページではページを開いた時に、A8.net(提供: 株式会社ファンコミュニケーションズ)の小さな画像を読み込みます。これで、広告が表示された事が伝わります。広告のリンクを押すと、申し込みを数えるためにCookieなどが使われます。どの会社の広告が画面に見えたかと、押したかは、Google Analyticsにも送られます。</p>
 </div></section><section><h2>免責</h2><div><p>金額は、公開されている料金を当てはめた目安です。地域・時期・割引・契約した日で変わります。申し込みや解約の前に、契約書か会社の窓口で確かめてください。</p></div></section></div>
 </div></main>
-<footer><div class="in"><p>更新 <time datetime="2026-12-27">2026年12月27日</time>。料金と条件は2026年12月27日に各社の公式ページで確認。【PR】の付いたリンクは広告で、申し込みがあると運営者が紹介料を受け取ることがあります。</p><p>金額は、公開されている料金を当てはめた目安です。申し込みや解約の前に、契約書か会社の窓口で確かめてください。各社の公式サイトではなく、個人のサイトです。</p><p>作成: uuhai0625(個人開発)。<a href="../about/">運営とデータの扱い</a>、まちがいの連絡は<a href="https://uuhai0625.github.io/contact.html">問い合わせページ</a>へ。<a href="https://uuhai0625.github.io/">ほかの無料ツール</a></p></div></footer>
+<footer><div class="in"><p>更新 <time datetime="2026-12-31">2026年12月31日</time>。料金と条件は2026年12月27日に各社の公式ページで確認。【PR】の付いたリンクは広告で、申し込みがあると運営者が紹介料を受け取ることがあります。</p><p>金額は、公開されている料金を当てはめた目安です。申し込みや解約の前に、契約書か会社の窓口で確かめてください。各社の公式サイトではなく、個人のサイトです。</p><p>作成: uuhai0625(個人開発)。<a href="../about/">運営とデータの扱い</a>、まちがいの連絡は<a href="https://uuhai0625.github.io/contact.html">問い合わせページ</a>へ。<a href="https://uuhai0625.github.io/">ほかの無料ツール</a></p></div></footer>
 
 </body>
 </html>

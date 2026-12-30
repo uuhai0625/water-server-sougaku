@@ -78,7 +78,7 @@
         var g = el('button', 'see', 'やめる月の図に出す'); g.type = 'button'; g.addEventListener('click', function () { $('pick').value = p.id; chart(); $('fig').scrollIntoView(); $('pick').focus({ preventScroll: true }); }); b.appendChild(g);
         var a = el('a', 'off', co.name + 'の公式の料金ページ'); a.href = co.url; a.rel = 'noopener'; a.setAttribute('data-o', ''); b.appendChild(a);
         if (co.ad) {                                                                    // 広告(A8)。並び順には使わない。発行コード(リンク+計測の画像)は、行を開いた時に1回だけ作り、描き直しでは同じ物を使い回す
-          var see = function () { if (!d.open) return; var q = shown[x.co]; if (!q) { q = shown[x.co] = el('p', 'ad'); q.setAttribute('data-ad', x.co); q.innerHTML = '<b>【PR】</b>' + M.a8(x.co); q.appendChild(el('small', '', '広告のリンクです。先のページの額や割引は、ここの計算と違うことがあります。')); } if (q.parentNode !== b) b.appendChild(q); }; d.addEventListener('toggle', see); see();
+          var see = function () { if (!d.open) return; var q = shown[x.co]; if (!q) { q = shown[x.co] = el('p', 'ad'); q.setAttribute('data-ad', x.co); q.innerHTML = '<b>【PR】</b>' + M.a8(x.co); q.appendChild(el('small', '', '広告のリンクです。先のページの額や割引は、ここの計算と違うことがあります。')); } if (q.parentNode !== b) { b.appendChild(q); if (window.adSeen) window.adSeen(q); } }; d.addEventListener('toggle', see); see();
         }
       }
       return c;
