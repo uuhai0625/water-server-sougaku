@@ -58,8 +58,7 @@
     function card(x, L, m, max) {
       var c = el('li', 'row'), d = el('details'), s = el('summary'), r = x.best || x.other, co = x.best && D.companies[x.co], p = x.best && r.p;
       var h = el('h3', '', co ? co.name : x.co === 'pet' ? 'ペットボトル' : '浄水ポット'); h.appendChild(el('small', '', p ? M.short(p) : '仮の値段')); s.appendChild(h); s.appendChild(el('span', 'yen', y(x.total)));
-      var bar = el('span', 'bar'), fee = r.fee || 0; bar.setAttribute('aria-hidden', 'true');
-      [[p ? 'c0' : 'n0', x.total - fee], ['h0', fee]].forEach(function (q) { if (q[1]) { var i = el('i', q[0]); i.style.width = q[1] / max * 100 + '%'; bar.appendChild(i); } }); s.appendChild(bar);
+      var fee = r.fee || 0;
       var u = p && M.usual(p, L, m), w = el('span', 'why');
       if (fee) w.appendChild(el('b', '', '解約金' + y(fee) + 'を含む' + (r.shortSets ? '(買った回数が足りない。読み方は会社に未確認)' : '') + '。'));
       if (p && p.renew && !fee) w.appendChild(document.createTextNode('満了日の前30日に申し出た時。'));
@@ -84,6 +83,39 @@
       return c;
     }
 
+    /* 棚のタンク。8つとも同じ形・同じ目盛り。水位=総額で、下が使った分、上の赤が解約金 */
+    var SHORT = { oken: 'オーケン|ウォーター', premium: 'プレミアム|ウォーター', cosmo: 'コスモ|ウォーター', crecla: 'クリクラ', every: 'エブリィ|フレシャス', stand: 'ウォーター|スタンド', pet: 'ペット|ボトル', pot: '浄水|ポット' }, cap = {}, NICE = [5, 10, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200, 300, 500];
+    /* 満タンの額は、量と値段が同じなら1か月から6年まで変えない(途中で変えると、額が増えたのに水位が下がる) */
+    function full(v) {
+      var key = [v.L, v.box, v.pot, v.cart].join(), t = 0;
+      if (cap.key !== key) { [1, 6, 12, 23, 24, 25, 36, 48, 59, 60, 71, 72].forEach(function (k) { var r = M.run(v.L, k, { petBox: v.box, pot: v.pot, cartridge: v.cart }); t = Math.max(t, r[r.length - 1].total); }); cap = { key: key, F: (NICE.filter(function (n) { return n * 1e4 >= t; })[0] || Math.ceil(t / 1e6) * 100) * 1e4 }; }
+      return cap.F;
+    }
+    function tanks(rows, v) {
+      var F = full(v), ol = $('tanks'), old = {}, lazy = []; Array.prototype.forEach.call(ol.children, function (li) { old[li.getAttribute('data-k')] = li; });
+      rows.forEach(function (x, i) {
+        var li = old[x.co], b, fee = x.best ? x.best.fee : 0, name = x.best ? D.companies[x.co].name : x.co === 'pet' ? 'ペットボトル' : '浄水ポット';
+        if (!li) {
+          li = el('li'); li.setAttribute('data-k', x.co); b = el('button', x.best ? 'tk' : 'tk no'); b.type = 'button'; li.appendChild(b);
+          var gl = el('span', 'gl'); gl.appendChild(el('i', 'u')); gl.appendChild(el('i', 'f')); b.appendChild(gl); b.appendChild(el('span', 'tap')); var nm = el('span', 'nm'); SHORT[x.co].split('|').forEach(function (t) { nm.appendChild(el('span', '', t)); }); b.appendChild(nm); b.appendChild(el('b'));
+          b.addEventListener('click', function () { pickTank(x.co); });
+        }
+        var u = x.best && M.usual(x.best.p, v.L, v.m); if (u) lazy.push(name + 'は' + y(u.total));
+        b = li.firstChild; b.setAttribute('aria-label', name + '、' + y(x.total) + (fee ? '、うち解約金' + y(fee) : '') + (u ? '、毎回休止の手続きをする前提' : '')); b.classList.toggle('fee', !!fee);
+        b.querySelector('.u').style.height = Math.min(100, (x.total - fee) / F * 100) + '%'; b.querySelector('.f').style.height = Math.min(100, fee / F * 100) + '%'; b.lastChild.textContent = m1(x.total) + '万円' + (u ? '※' : '');
+        if (ol.children[i] !== li) { var on = document.activeElement === b; ol.insertBefore(li, ol.children[i] || null); if (on) b.focus({ preventScroll: true }); }
+      });
+      $('full').textContent = '満タン=' + F / 1e4 + '万円'; $('lazy').hidden = !lazy.length; $('lazy').textContent = lazy.length ? '※毎回、休止の手続きをする前提。しないと、' + lazy.join('、') + '。' : '';
+    }
+    function mark() { cur.rows.forEach(function (x) { var li = document.querySelector('#tanks [data-k="' + x.co + '"]'); if (x.best) li.firstChild.setAttribute('aria-pressed', x.co === P[$('pick').value].co); }); }
+    /* 会社は下の図に出す。ペットボトルと浄水ポットは図がないので、一覧の行を開く */
+    function pickTank(k) {
+      var r = cur.rows.filter(function (q) { return q.co === k; })[0], t;
+      if (r.best) { $('pick').value = r.best.p.id; chart(); t = $('fig'); } else { t = document.querySelector('#rows details[data-k="' + k + '"]'); t.open = true; }
+      var b = t.getBoundingClientRect(); if (b.top < 0 || b.top > innerHeight * .6) t.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      (r.best ? $('pick') : t.querySelector('summary')).focus({ preventScroll: true });
+    }
+
     /* 図: 1か月ごとに「そこでやめたら」の総額。青=使った分、赤=解約金 */
     function chart() {
       var p = P[$('pick').value], L = cur.L, m = cur.m, k = [p.id, L, cur.box].join(), i, r, W = $('plot').clientWidth;
@@ -91,7 +123,7 @@
       var v = line.v, now = v[m], name = D.companies[p.co].name;
       $('when').textContent = M.term(m) + 'でやめると'; big($('tot'), now.total);
       var sp = $('split'); sp.textContent = ''; sp.appendChild(el('span', 'c', '月々の支払い ' + y(now.total - now.fee))); sp.appendChild(el('span', now.fee ? 'h' : 'z', '解約金 ' + y(now.fee)));
-      rg.setAttribute('aria-valuetext', M.term(m) + 'でやめると' + y(now.total) + '、うち解約金' + y(now.fee));
+      rg.setAttribute('aria-valuetext', name + ' ' + M.short(p) + 'を' + M.term(m) + 'でやめると' + y(now.total) + '、うち解約金' + y(now.fee));
       Array.prototype.forEach.call(document.querySelectorAll('.yr button'), function (b) { b.setAttribute('aria-pressed', +b.value === m); }); $('less').setAttribute('aria-disabled', m <= 1); $('add').setAttribute('aria-disabled', m >= END);
       /* 待つと下がるか */
       var lo = 0; for (i = m + 1; i <= END; i++) if (v[i].gap === now.gap && v[i].total < (lo ? v[lo] : now).total) lo = i;   // 受け取る間隔が変わる月とは比べない
@@ -99,10 +131,10 @@
       $('next').textContent = lo ? 'あと' + M.term(lo - m) + '使って' + M.term(lo) + 'でやめると、総額は' + y(now.total - v[lo].total) + '下がります。' + note : now.fee ? feeText(p, L, now, m) + '。' : p.fees.length ? (p.renew ? '解約金0円は、満了日の前30日の間に申し出た時だけです。過ぎると自動で更新されます。' : p.minSets ? feeText(p, L, now, m) + '。' : 'ここまで使えば、解約金は0円です。') : 'このプランは、いつやめても解約金が0円です。';
       var same = cur.rows.filter(function (x) { return x.co === p.co; })[0].best, use = M.usual(p, L, m);
       $('alt').textContent = (same.p !== p && same.total < now.total ? '同じ' + name + 'でも、' + M.term(m) + 'でやめるなら「' + M.short(same.p) + '」が' + y(same.total) + 'で低くなります。' : '') + (use ? '毎回、休止の手続きをする前提の額です。しないと' + y(use.total) + 'です。' : ''); $('alt').hidden = !$('alt').textContent;
-      if (!W) return;
+      mark(); $('who1').textContent = D.companies[P[$('pick').value].co].name + ' ' + M.short(P[$('pick').value]) + 'を' + M.term(m) + 'でやめた時'; if (!W) return;
       var H = W > 520 ? 296 : 180, T = 24, max = 0; for (i = 1; i <= END; i++) max = Math.max(max, v[i].total, Math.ceil(i * L / 12) * cur.box);
       var X = function (a) { return PAD + (a - 1) / (END - 1) * (W - PAD * 2); }, Y = function (a) { return H - a / max * (H - T); }, hw = (W - PAD * 2) / (END - 1) / 2, g = $('g');
-      g.textContent = ''; g.setAttribute('viewBox', '0 0 ' + W + ' ' + H); g.setAttribute('height', H);
+      g.textContent = ''; g.setAttribute('viewBox', '0 0 ' + W + ' ' + (H + 26)); g.setAttribute('height', H + 26); g.appendChild(sv('path', { d: 'M0 ' + (H + 2) + 'H' + W, stroke: '#14202b', 'stroke-width': 4 })); for (i = 12; i <= END; i += 12) g.appendChild(sv('text', { x: X(i), y: H + 22, 'text-anchor': 'middle' }, i / 12 + '年'));
       var step = max > 350000 ? 200000 : max > 160000 ? 100000 : max > 80000 ? 50000 : 20000;
       for (i = step; i < max * .97; i += step) { g.appendChild(sv('line', { x1: 0, x2: W, y1: Y(i), y2: Y(i), stroke: '#fff', 'stroke-width': 2 })); if (W > 520 || i + step >= max * .97) g.appendChild(sv('text', { x: 0, y: Y(i) - 5 }, man(i))); }
       function area(top, bot, c) { var a = '', z = ''; for (var j = 1; j <= END; j++) { a += (j > 1 ? 'L' : 'M') + (X(j) - hw) + ' ' + Y(top(v[j])) + 'H' + (X(j) + hw); z = 'L' + (X(j) + hw) + ' ' + Y(bot(v[j])) + 'H' + (X(j) - hw) + z; } g.appendChild(sv('path', { d: a + z + 'Z', fill: c })); }
@@ -119,10 +151,9 @@
       g.appendChild(sv('path', { d: pd, fill: 'none', stroke: '#fff', 'stroke-width': 6 })); g.appendChild(sv('path', { d: pd, fill: 'none', stroke: '#14202b', 'stroke-width': 2.5 }));
       var lm = Math.max(1, Math.round(END - 150 / hw / 2)), lp = Math.ceil(lm * L / 12) * cur.box;
       g.appendChild(sv('text', { x: W - PAD - 6, y: Math.min(H - 6, Y(lp) + 19), 'text-anchor': 'end', 'class': v[lm].total - v[lm].fee > lp ? 'on' : 'hal' }, '同じ量のペットボトル'));
-      g.appendChild(sv('line', { x1: X(m), x2: X(m), y1: Y(now.total), y2: H + 14, stroke: '#fff', 'stroke-width': 6 })); g.appendChild(sv('line', { x1: X(m), x2: X(m), y1: Y(now.total) - 10, y2: H + 14, stroke: '#14202b', 'stroke-width': 3 }));
+      g.appendChild(sv('line', { x1: X(m), x2: X(m), y1: Y(now.total), y2: H, stroke: '#fff', 'stroke-width': 6 })); g.appendChild(sv('line', { x1: X(m), x2: X(m), y1: Y(now.total) - 10, y2: H, stroke: '#14202b', 'stroke-width': 3 }));
       g.appendChild(sv('circle', { cx: X(m), cy: Y(now.total), r: 7, fill: '#14202b', stroke: '#fff', 'stroke-width': 3 }));
       $('plot').style.setProperty('--w', W + 'px');
-      Array.prototype.forEach.call(document.querySelectorAll('.yr button'), function (b) { b.style.left = X(+b.value) + 'px'; });
     }
 
     function check() {
@@ -139,7 +170,7 @@
       $('rt').textContent = M.term(m) + 'でやめる時の、総額の低い順';
       $('sum').textContent = 'サーバー6社で一番低いのは' + D.companies[top.co].name + '(' + M.short(top.best.p) + ')の' + y(top.total) + (top.best.fee || M.usual(top.best.p, L, m) ? '(' + [top.best.fee && '解約金' + y(top.best.fee) + 'を含む', M.usual(top.best.p, L, m) && '休止の手続きを毎回する前提'].filter(Boolean).join('、') + ')' : '') + '。' + (df ? '同じ量のペットボトルより' + y(Math.abs(df)) + (df > 0 ? '高い' : '低い') + '計算です。' : '同じ量のペットボトルと同じ額です。') + (nf ? '解約金なしでやめられる中では、' + D.companies[nf.p.co].name + '(' + M.short(nf.p) + ')の' + y(nf.total) + 'です。' : '');
       var ol = $('rows'); Array.prototype.forEach.call(ol.querySelectorAll('details'), function (d) { opened[d.getAttribute('data-k')] = d.open; }); ol.textContent = ''; rows.forEach(function (r) { ol.appendChild(card(r, L, m, max)); });
-      cur = { L: L, m: m, box: v.box, rows: rows }; chart();
+      cur = { L: L, m: m, box: v.box, rows: rows }; tanks(rows, v); chart();
       var tb = $('quit'); tb.textContent = '';
       ss.map(function (r) { return r.best.p; }).forEach(function (p) {
         var tr = el('tr'), h = el('th', '', D.companies[p.co].name); h.scope = 'row'; h.appendChild(el('small', '', M.short(p))); tr.appendChild(h);
@@ -153,8 +184,9 @@
     var h = /^#l=(\d+)&m=(\d+)$/.exec(location.hash), nv = performance.getEntriesByType('navigation')[0];
     if (h && h[1] >= 4 && h[1] <= 120 && h[2] >= 1 && h[2] <= END && !(nv && nv.type === 'back_forward')) { $('liter').value = h[1]; rg.value = h[2]; }
     var run = wire(f, IDS, check, draw, function () { once('calc_run', kind); }, say);
-    function say() { return $('when').textContent + $('tot').textContent + '。' + $('split').textContent; }
-    function go(m) { rg.value = m; run(true, 'btn'); }
+    function say() { return $('who1').textContent + '、' + $('tot').textContent + '。' + Array.prototype.map.call($('split').children, function (e) { return e.textContent; }).join('、'); }
+    function go(m) { if (!check().msg) rg.value = m; run(true, 'btn'); }
+    rg.addEventListener('input', function () { if (cur && check().msg) rg.value = cur.m; });   // 入力エラーの間は月を動かさない(直した時に月が飛ぶ)
     /* つまみの上から縦に払った時は、月を元に戻す */
     var held; rg.addEventListener('pointerdown', function () { held = rg.value; }); rg.addEventListener('pointercancel', function () { rg.value = held; run(false, 'months'); });
     $('less').addEventListener('click', function () { go(Math.max(1, +rg.value - 1)); }); $('add').addEventListener('click', function () { go(Math.min(END, +rg.value + 1)); });
