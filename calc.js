@@ -91,6 +91,8 @@
   function yen(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
   function term(m) { return m % 12 ? (m < 12 ? '' : Math.floor(m / 12) + '年') + m % 12 + 'か月' : m / 12 + '年'; }
   function every(days) { return days < 13.5 ? '約' + Math.round(days) + '日に1回' : '約' + (Math.round(days / 7 * 2) / 2) + '週に1回'; }
-  var api = { data: D, plan: plan, fee: fee, elec: elec, gaps: gaps, usual: usual, freeMonth: freeMonth, pet: pet, pot: pot, run: run, wait: wait, noFee: noFee, short: short, yen: yen, term: term, every: every };
+  /* A8の「自由テキスト」素材の発行コード。文のほかは一字も変えない(属性を足さない。計測画像も必ず一緒に出す)。目印のdata-adや見た目は外側の.adに付ける */
+  function a8(k) { var c = D.companies[k]; return c.ad ? '<a href="' + c.ad + '" rel="nofollow">' + c.name + 'の公式サイトへ</a>\n<img border="0" width="1" height="1" src="' + c.px + '" alt="">' : ''; }
+  var api = { data: D, plan: plan, fee: fee, elec: elec, gaps: gaps, usual: usual, freeMonth: freeMonth, pet: pet, pot: pot, run: run, wait: wait, noFee: noFee, short: short, yen: yen, term: term, every: every, a8: a8 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Mizu = api;
 })(this);

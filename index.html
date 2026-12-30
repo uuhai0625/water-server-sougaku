@@ -10,7 +10,7 @@
   try{if(/[?&]no_ga=0(&|$)/.test(location.search))localStorage.removeItem('no_ga');if(/[?&]no_ga=1(&|$)/.test(location.search))localStorage.setItem('no_ga','1');if(localStorage.getItem('no_ga')==='1')return;}catch(e){}
   var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',GA_ID);
-  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[data-o]');if(l)gtag('event','official_click',{type:l.hostname});l=e.target.closest&&e.target.closest('a[data-ad]');if(l)gtag('event','ad_click',{type:l.getAttribute('data-ad')});});
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[data-o]');if(l)gtag('event','official_click',{type:l.hostname});l=e.target.closest&&e.target.closest('[data-ad] a');if(l)gtag('event','ad_click',{type:l.closest('[data-ad]').getAttribute('data-ad')});});
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,7 @@
 <meta property="og:image" content="https://uuhai0625.github.io/water-server-sougaku/og.png">
 <meta property="og:image:alt" content="ウォーターサーバーの総額 解約金まで入れて計算">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./style.css?v=20261227f">
+<link rel="stylesheet" href="./style.css?v=20261227g">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ウォーターサーバーの総額計算","url":"https://uuhai0625.github.io/water-server-sougaku/","description":"飲む量と使う期間を選ぶと、ウォーターサーバー6社の水代・電気代・解約金を足した総額が並びます。ペットボトルと浄水ポットも同じ表で比べられます。料金は2026年12月27日に公式ページで確認。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}}]}</script>
 </head>
 <body>
@@ -89,8 +89,8 @@
 <h2>ほかのページ</h2><ul class="links"><li><a href="./kaiyaku/">解約金を払ってやめるか、待つか</a></li><li><a href="./hitori/">一人暮らしで月12Lなら</a></li><li><a href="./pet/">ペットボトル・浄水ポットとの差</a></li><li><a href="./iranai/">サーバーはいらない?288通りの答え</a></li></ul>
 </div></main>
 <footer><div class="in"><p>更新 <time datetime="2026-12-27">2026年12月27日</time>。料金と条件は2026年12月27日に各社の公式ページで確認。【PR】の付いたリンクは広告で、申し込みがあると運営者が紹介料を受け取ることがあります。</p><p>金額は、公開されている料金を当てはめた目安です。申し込みや解約の前に、契約書か会社の窓口で確かめてください。各社の公式サイトではなく、個人のサイトです。</p><p>作成: uuhai0625(個人開発)。<a href="./about/">運営とデータの扱い</a>、まちがいの連絡は<a href="https://uuhai0625.github.io/contact.html">問い合わせページ</a>へ。<a href="https://uuhai0625.github.io/">ほかの無料ツール</a></p></div></footer>
-<script src="./data.js?v=20261227f"></script>
-<script src="./calc.js?v=20261227f"></script>
-<script src="./app.js?v=20261227f"></script>
+<script src="./data.js?v=20261227g"></script>
+<script src="./calc.js?v=20261227g"></script>
+<script src="./app.js?v=20261227g"></script>
 </body>
 </html>
