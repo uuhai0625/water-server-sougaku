@@ -97,12 +97,12 @@
         var li = old[x.co], b, fee = x.best ? x.best.fee : 0, name = x.best ? D.companies[x.co].name : x.co === 'pet' ? 'ペットボトル' : '浄水ポット';
         if (!li) {
           li = el('li'); li.setAttribute('data-k', x.co); b = el('button', x.best ? 'tk' : 'tk no'); b.type = 'button'; li.appendChild(b);
-          var gl = el('span', 'gl'); gl.appendChild(el('i', 'u')); gl.appendChild(el('i', 'f')); b.appendChild(gl); b.appendChild(el('span', 'tap')); var nm = el('span', 'nm'); SHORT[x.co].split('|').forEach(function (t) { nm.appendChild(el('span', '', t)); }); b.appendChild(nm); b.appendChild(el('b'));
+          b.appendChild(el('b')); var gl = el('span', 'gl ' + (x.best ? 'sv' : x.co)); gl.appendChild(el('i', 'u')); gl.appendChild(el('i', 'f')); b.appendChild(gl); b.appendChild(el('span', 'tap ' + (x.best ? 'sv' : x.co))); var nm = el('span', 'nm'); SHORT[x.co].split('|').forEach(function (t) { nm.appendChild(el('span', '', t)); }); b.appendChild(nm);
           b.addEventListener('click', function () { pickTank(x.co); });
         }
         var u = x.best && M.usual(x.best.p, v.L, v.m); if (u) lazy.push(name + 'は' + y(u.total));
         b = li.firstChild; b.setAttribute('aria-label', name + '、' + y(x.total) + (fee ? '、うち解約金' + y(fee) : '') + (u ? '、毎回休止の手続きをする前提' : '')); b.classList.toggle('fee', !!fee);
-        b.querySelector('.u').style.height = Math.min(100, (x.total - fee) / F * 100) + '%'; b.querySelector('.f').style.height = Math.min(100, fee / F * 100) + '%'; b.lastChild.textContent = m1(x.total) + '万円' + (u ? '※' : '');
+        b.querySelector('.u').style.height = Math.min(100, (x.total - fee) / F * 100) + '%'; b.querySelector('.f').style.height = Math.min(100, fee / F * 100) + '%'; b.firstChild.textContent = m1(x.total); b.firstChild.appendChild(el('small', '', '万円' + (u ? '※' : '')));
         if (ol.children[i] !== li) { var on = document.activeElement === b; ol.insertBefore(li, ol.children[i] || null); if (on) b.focus({ preventScroll: true }); }
       });
       $('full').textContent = '満タン=' + F / 1e4 + '万円'; $('lazy').hidden = !lazy.length; $('lazy').textContent = lazy.length ? '※毎回、休止の手続きをする前提。しないと、' + lazy.join('、') + '。' : '';

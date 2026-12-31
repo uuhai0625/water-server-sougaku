@@ -197,3 +197,38 @@ figure{margin:22px 0;max-width:640px}figcaption{font-weight:700;font-size:1.05re
 @media(max-width:700px){.side{grid-template-columns:minmax(0,1fr);gap:10px}.side .pic{max-width:260px}}
 .lazy{font-size:.92rem;line-height:1.6;margin:10px 0 0;max-width:none}.back{margin:10px 0 0}.back a{display:inline-block;padding:9px 0}#months{scroll-margin-top:90px}#split+#alt{margin-top:6px;font-weight:400;font-size:.92rem}.flow li{text-wrap:balance}.gates figcaption+p{margin-bottom:14px}
 @media(forced-colors:active){.tk[aria-pressed=true]{outline:4px solid Highlight;outline-offset:-4px}.tk[aria-pressed=true]:focus-visible{outline-color:CanvasText}}
+
+/* 2027-01の最初の画面。白い上の帯、サーバー本体の色の面、部品に値札の付いたサーバー1台、8台の棚 */
+header{background:#fff}header :focus-visible{outline-color:var(--ink)}.brand,nav a{color:var(--ink)}
+nav a[aria-current]{background:none;box-shadow:inset 0 -4px var(--ink)}
+.top{position:relative;margin:0 calc(50% - 50vw);padding:14px calc(50vw - 50%) 0;background:var(--body)}
+.pr{margin:0;padding:6px 0;}.top h1{margin-top:8px}
+.hero{margin:0;max-width:none}.cost{position:relative}.cost img{display:block;width:auto}
+.cost ul{list-style:none;margin:0;padding:0;max-width:none}.cost li{position:absolute;margin:0;font-weight:800;line-height:1.2;white-space:nowrap;padding-bottom:4px;border-bottom:3px solid var(--cold)}
+.cost{--h:172px;--w:min(174px,50vw - 16px);height:var(--h)}.cost img{height:var(--h);margin:0 auto}
+.cost .k1{left:calc(50% + var(--h)*.075);right:calc(50% - var(--w));bottom:85%;text-align:right;}
+.cost .k2{right:calc(50% + var(--h)*.16);left:calc(50% - var(--w));bottom:17%}
+.cost .k3{left:calc(50% + var(--h)*.29);right:calc(50% - var(--w));bottom:24%;text-align:right}
+.cost .k4{right:calc(50% + var(--h)*.27);left:calc(50% - var(--w));bottom:53%;border-color:var(--hot);color:#a81c12}
+.hero figcaption{font-size:.875rem;margin:0}.hero figcaption{color:var(--sub)}.cond legend small{display:inline;white-space:nowrap;font-weight:400;font-size:.875rem;margin-left:.2em}
+.tk{padding:8px 2px 8px;font-size:.92rem}.tk>b{order:0;margin:0 0 8px;font-size:1.85rem;line-height:1}.tk>b small{display:inline;font-size:.5em;color:inherit;font-weight:700;margin-left:.1em}
+.tanks li{border-bottom:4px solid var(--ink)}
+.gl{border-width:2px;background:linear-gradient(#6d7b86,#6d7b86) 0 25%/9px 2px no-repeat,linear-gradient(#6d7b86,#6d7b86) 0 50%/15px 2px no-repeat,linear-gradient(#6d7b86,#6d7b86) 0 75%/9px 2px no-repeat,#fff;height:140px;width:min(100% - 14px,92px)}
+.gl.pet::before{content:"";position:absolute;left:50%;top:-11px;width:30px;height:8px;margin-left:-15px;background:var(--off)}
+.gl.pot::after{content:"";position:absolute;right:-13px;top:22%;width:10px;height:46%;border:2px solid var(--ink);border-left:0}
+.tap{width:62px;height:auto;aspect-ratio:104/84;margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M30 0h44v9H30z' fill='%2314202b'/%3E%3Cpath d='M8 9h88v72H8z' fill='%23fff' stroke='%2314202b' stroke-width='2'/%3E%3Cpath d='M22 21h60v34H22z' fill='%23c9d1d6'/%3E%3Cpath d='M40 21v13' stroke='%230b5cab' stroke-width='9'/%3E%3Cpath d='M64 21v13' stroke='%230b5cab' stroke-width='9'/%3E%3Cpath d='M22 52h60v5H22z' fill='%236d7b86'/%3E%3Cpath d='M8 79h88v5H8z' fill='%2314202b'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.fee .tap{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M30 0h44v9H30z' fill='%2314202b'/%3E%3Cpath d='M8 9h88v72H8z' fill='%23fff' stroke='%2314202b' stroke-width='2'/%3E%3Cpath d='M22 21h60v34H22z' fill='%23c9d1d6'/%3E%3Cpath d='M40 21v13' stroke='%230b5cab' stroke-width='9'/%3E%3Cpath d='M64 21v13' stroke='%230b5cab' stroke-width='9'/%3E%3Cpath d='M22 52h60v5H22z' fill='%236d7b86'/%3E%3Cpath d='M8 79h88v5H8z' fill='%2314202b'/%3E%3C/svg%3E")}.fee .f{min-height:2px}.no .tap.pet{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M4 0h96v84H4z' fill='%236d7b86'/%3E%3Cpath d='M4 0h96v15H4z' fill='%238b979f'/%3E%3Cpath d='M44 0h16v28H44z' fill='%23e6ebee'/%3E%3C/svg%3E") center/100% 100% no-repeat}.no .tap.pot{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0h104v9H0z' fill='%236d7b86'/%3E%3Cpath d='M8 9h88v72H8z' fill='%23fff' stroke='%2314202b' stroke-width='2'/%3E%3Cpath d='M52 9v72M44 26v12M60 26v12' stroke='%236d7b86' stroke-width='3'/%3E%3Cpath d='M8 79h88v5H8z' fill='%2314202b'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.nm{order:9;margin:8px 0 0}.tk[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+@media(min-width:1100px){
+ .top>div{max-width:600px}.top h1{font-size:2.45rem;margin-top:8px}.top .lead{margin:0;padding-bottom:20px}
+ .hero{position:absolute;right:max(24px,calc(50% - 536px));top:8px;width:430px;z-index:1}.cost{--h:380px;--w:215px;font-size:1.25rem}.hero figcaption{text-align:center;margin-top:8px}
+ .cond,.stage>.when,.stage>input,.stage>.yr{max-width:600px}.cond{grid-template-columns:minmax(0,1fr) 9rem}
+ .top+.tool{padding-top:0}
+}
+@media(max-width:1099px){.tk>b{font-size:1.5rem}.top{padding-top:4px}.hero figcaption{text-align:center;font-size:.875rem;margin:4px 0 0}.top .lead{margin:2px 0 8px}.top .lead span{display:none}}
+@media(max-width:700px){.tk>b{font-size:1.35rem;margin-bottom:6px}.tk>b small{font-size:14px;margin-left:0}.cost{--h:124px;font-size:.95rem}.gl{height:104px;width:min(100% - 16px,70px)}.tap{width:44px}.top h1{font-size:clamp(1.3rem,6.7vw,1.62rem);margin:4px 0 8px}.top+.tool{padding-top:10px}.tk{font-size:.875rem}.tkey{font-size:.875rem;gap:0 8px}.tkey>*{white-space:nowrap}.tkey span::before{width:10px;height:10px;margin-right:3px}.stage .yr{margin-bottom:-4px}.gl.pot::after{right:-11px;width:8px}.pr{padding:3px 0}.hero figcaption{line-height:1.5}.cond{margin-bottom:0}.cond .fi{margin-bottom:12px}.tk{padding:6px 2px 4px}.nm{margin-top:4px}}
+@media(max-width:340px){.tk>b{font-size:1.1rem}.tk>b small{font-size:12px}}
+@media(max-height:480px) and (max-width:1099px){.top .hero{display:none}.top{padding-bottom:4px}}
+/* 文字を大きくした人には、費用の名前を絵の横の一覧にする */
+@media(max-width:19em),(min-width:1100px) and (max-width:60em){.cost{height:auto;display:flex;flex-wrap:wrap;gap:0 16px}.cost img{height:120px;margin:0}.cost ul{flex:1}.cost li{position:static;text-align:left;width:max-content}.cond{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){input[type=range]::-webkit-slider-runnable-track{background:CanvasText}input[type=range]::-moz-range-track{background:CanvasText}input[type=range]::-webkit-slider-thumb{forced-color-adjust:none;border:2px solid #fff}nav a[aria-current]{border-bottom:4px solid}}
