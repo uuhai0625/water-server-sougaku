@@ -74,7 +74,7 @@
         if (u) b.appendChild(el('p', '', '通常の配送は長くて' + p.cycle + '日ごと。上の間隔にするには、そのつど休止の手続きが要ります。手続きせずに受け取り続けると総額' + y(u.total) + '、余る水は約' + u.left + 'L'));
         if (p.type === 'order') b.appendChild(el('p', '', '受け取り: ' + r.sets + '本' + (r.low === 'pay' ? '。3か月で6本に届かないので、サーバーのレンタル料(月1,100円)を入れています' : r.low === 'buy' ? '。レンタル料がかからない月2本まで買った時の額。飲み切れずに余る水 約' + r.left + 'L' : '')));
         if (x.others.length) { b.appendChild(el('p', '', 'ほかのプランなら')); var ul = el('ul', 'oth'); x.others.forEach(function (o) { ul.appendChild(el('li', '', o.p.name + ': ' + y(o.total) + (o.fee ? '(うち解約金 ' + y(o.fee) + ')' : ''))); }); b.appendChild(ul); }
-        var g = el('button', 'see', 'やめる月の図に出す'); g.type = 'button'; g.addEventListener('click', function () { $('pick').value = p.id; chart(); $('fig').scrollIntoView(); $('pick').focus({ preventScroll: true }); }); b.appendChild(g);
+        var g = el('button', 'see', 'やめる月の図に出す'); g.type = 'button'; g.addEventListener('click', function () { $('pick').value = p.id; chart(); jump($('fig')); $('pick').focus({ preventScroll: true }); }); b.appendChild(g);
         var a = el('a', 'off', co.name + 'の公式の料金ページ'); a.href = co.url; a.rel = 'noopener'; a.setAttribute('data-o', ''); b.appendChild(a);
         if (co.ad) {                                                                    // 広告(A8)。並び順には使わない。発行コード(リンク+計測の画像)は、行を開いた時に1回だけ作り、描き直しでは同じ物を使い回す
           var see = function () { if (!d.open) return; var q = shown[x.co]; if (!q) { q = shown[x.co] = el('p', 'ad'); q.setAttribute('data-ad', x.co); q.innerHTML = '<b>【PR】</b>' + M.a8(x.co); q.appendChild(el('small', '', '広告のリンクです。先のページの額や割引は、ここの計算と違うことがあります。')); } if (q.parentNode !== b) { b.appendChild(q); if (window.adSeen) window.adSeen(q); } }; d.addEventListener('toggle', see); see();
@@ -108,12 +108,22 @@
       $('full').textContent = '満タン=' + F / 1e4 + '万円'; $('lazy').hidden = !lazy.length; $('lazy').textContent = lazy.length ? '※毎回、休止の手続きをする前提。しないと、' + lazy.join('、') + '。' : '';
     }
     function mark() { cur.rows.forEach(function (x) { var li = document.querySelector('#tanks [data-k="' + x.co + '"]'); if (x.best) li.firstChild.setAttribute('aria-pressed', x.co === P[$('pick').value].co); }); }
+    /* 画面が動いた直後に同じ場所をもう一度押しても、下に来た別の物を押した事にしない(別の場所は止めない)。押し続けている間は延ばす。選択欄とフォーカスはmousedownで動くので、それも止める */
+    var tap = { t: -1e4 }, lock = tap, keyed = { t: -1e4 };
+    function jump(t, o) { t.scrollIntoView(o); lock = tap; }
+    ['mousedown', 'click'].forEach(function (k) { document.addEventListener(k, function (e) {
+      var n = performance.now(), up = k === 'click', hit;
+      if (!e.detail) { hit = up && n - keyed.t < 600 && keyed.el === e.target; if (hit) keyed.t = n; }      // Enterの2回押しで、開いた行を閉じない
+      else { hit = n - lock.t < 900 && Math.abs(e.clientX - lock.x) < 30 && Math.abs(e.clientY - lock.y) < 30; if (up) { if (hit) lock.t = n; else tap = { t: n, x: e.clientX, y: e.clientY }; } }
+      if (hit) { e.preventDefault(); e.stopPropagation(); }
+    }, true); });
+
     /* 会社は下の図に出す。ペットボトルと浄水ポットは図がないので、一覧の行を開く */
     function pickTank(k) {
       var r = cur.rows.filter(function (q) { return q.co === k; })[0], t;
       if (r.best) { $('pick').value = r.best.p.id; chart(); t = $('fig'); } else { t = document.querySelector('#rows details[data-k="' + k + '"]'); t.open = true; }
-      var b = t.getBoundingClientRect(); if (b.top < 0 || b.top > innerHeight * .6) t.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-      (r.best ? $('pick') : t.querySelector('summary')).focus({ preventScroll: true });
+      var b = t.getBoundingClientRect(); if (b.top < 0 || b.top > innerHeight * .6) jump(t, { block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      var to = r.best ? $('pick') : t.querySelector('summary'); to.focus({ preventScroll: true }); keyed = { t: performance.now(), el: to };
     }
 
     /* 図: 1か月ごとに「そこでやめたら」の総額。青=使った分、赤=解約金 */
